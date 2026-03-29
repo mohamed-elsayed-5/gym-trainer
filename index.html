@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Mido's Gym Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======== HOME SCREEN ======== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-bg">
+      <div class="home-noise"></div>
+      <div class="home-grid"></div>
+    </div>
+    <div class="home-content">
+      <div class="home-badge">PUSH · PULL · LEGS</div>
+      <h1 class="home-title">MIDO'S<br><span>GYM PLAN</span></h1>
+      <p class="home-sub">Fat Loss + Muscle Building</p>
+
+      <div class="home-stats">
+        <div class="hstat"><div class="hstat-val">4</div><div class="hstat-label">DAYS/WEEK</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-val">90</div><div class="hstat-label">MIN/SESSION</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-val">PPL</div><div class="hstat-label">SPLIT</div></div>
+      </div>
+
+      <div class="week-strip">
+        <div class="ws-day gym" data-day="0"><span class="ws-name">SUN</span><span class="ws-type">PUSH</span></div>
+        <div class="ws-day gym" data-day="1"><span class="ws-name">MON</span><span class="ws-type">PULL</span></div>
+        <div class="ws-day rest"><span class="ws-name">TUE</span><span class="ws-type">REST</span></div>
+        <div class="ws-day gym" data-day="2"><span class="ws-name">WED</span><span class="ws-type">LEGS</span></div>
+        <div class="ws-day rest"><span class="ws-name">THU</span><span class="ws-type">REST</span></div>
+        <div class="ws-day gym" data-day="3"><span class="ws-name">FRI</span><span class="ws-type">ARMS</span></div>
+        <div class="ws-day football"><span class="ws-name">SAT</span><span class="ws-type">BALL</span></div>
+      </div>
+
+      <div class="home-buttons">
+        <button class="btn-primary" id="home-start-btn" onclick="App.openDay(0)">START TODAY</button>
+        <button class="btn-ghost" onclick="App.showSchedule()">VIEW SCHEDULE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== SCHEDULE SCREEN ======== -->
+  <div id="screen-schedule" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="App.goHome()">← BACK</button>
+      <h2 class="topbar-title">WEEKLY SCHEDULE</h2>
+      <div></div>
+    </div>
+    <div class="schedule-list">
+      <div class="sch-card push" onclick="App.openDay(0)">
+        <div class="sch-left">
+          <div class="sch-day">SUN</div>
+          <div class="sch-info"><div class="sch-name">PUSH DAY</div><div class="sch-muscles">Chest · Shoulders · Triceps</div></div>
+        </div>
+        <div class="sch-right"><div class="sch-time">90 min</div><div class="sch-arrow">→</div></div>
+      </div>
+      <div class="sch-card pull" onclick="App.openDay(1)">
+        <div class="sch-left">
+          <div class="sch-day">MON</div>
+          <div class="sch-info"><div class="sch-name">PULL DAY</div><div class="sch-muscles">Back · Biceps · Rear Delts</div></div>
+        </div>
+        <div class="sch-right"><div class="sch-time">90 min</div><div class="sch-arrow">→</div></div>
+      </div>
+      <div class="sch-card rest-card">
+        <div class="sch-left">
+          <div class="sch-day">TUE</div>
+          <div class="sch-info"><div class="sch-name">REST DAY</div><div class="sch-muscles">Recovery · Sleep well · Eat clean</div></div>
+        </div>
+        <div class="sch-right"><div class="sch-time">—</div></div>
+      </div>
+      <div class="sch-card legs" onclick="App.openDay(2)">
+        <div class="sch-left">
+          <div class="sch-day">WED</div>
+          <div class="sch-info"><div class="sch-name">LEGS + SHOULDERS</div><div class="sch-muscles">Quads · Glutes · Hamstrings · Delts</div></div>
+        </div>
+        <div class="sch-right"><div class="sch-time">90 min</div><div class="sch-arrow">→</div></div>
+      </div>
+      <div class="sch-card rest-card">
+        <div class="sch-left">
+          <div class="sch-day">THU</div>
+          <div class="sch-info"><div class="sch-name">REST DAY</div><div class="sch-muscles">Recovery · Sleep well · Eat clean</div></div>
+        </div>
+        <div class="sch-right"><div class="sch-time">—</div></div>
+      </div>
+      <div class="sch-card arms" onclick="App.openDay(3)">
+        <div class="sch-left">
+          <div class="sch-day">FRI</div>
+          <div class="sch-info"><div class="sch-name">ARMS + SHOULDERS</div><div class="sch-muscles">Biceps · Triceps · All 3 Delts</div></div>
+        </div>
+        <div class="sch-right"><div class="sch-time">90 min</div><div class="sch-arrow">→</div></div>
+      </div>
+      <div class="sch-card football-card">
+        <div class="sch-left">
+          <div class="sch-day">SAT</div>
+          <div class="sch-info"><div class="sch-name">⚽ FOOTBALL</div><div class="sch-muscles">Active Recovery · Moderate intensity</div></div>
+        </div>
+        <div class="sch-right"><div class="sch-time">Cardio</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== WORKOUT DAY SCREEN ======== -->
+  <div id="screen-day" class="screen">
+    <div class="top-bar" id="day-topbar">
+      <button class="back-btn" onclick="App.showSchedule()">← BACK</button>
+      <h2 class="topbar-title" id="day-title">PUSH DAY</h2>
+      <div id="day-tag" class="day-tag">SUN</div>
+    </div>
+
+    <div class="section-tabs">
+      <button class="stab active" data-section="warmup"   onclick="App.switchSection('warmup')">🔥 WARM UP</button>
+      <button class="stab"        data-section="workout"  onclick="App.switchSection('workout')">🏋️ WORKOUT</button>
+      <button class="stab"        data-section="cardio"   onclick="App.switchSection('cardio')">🏃 CARDIO</button>
+      <button class="stab"        data-section="cooldown" onclick="App.switchSection('cooldown')">🧘 COOL DOWN</button>
+    </div>
+
+    <div class="rest-bar" id="rest-bar" style="display:none">
+      <div class="rest-bar-inner">
+        <span class="rest-label">REST TIMER</span>
+        <span class="rest-clock" id="rest-clock">1:30</span>
+        <div class="rest-progress-bg"><div class="rest-progress-fill" id="rest-fill"></div></div>
+        <button class="rest-skip" onclick="App.skipRest()">SKIP ×</button>
+      </div>
+    </div>
+
+    <div class="day-content" id="day-content"></div>
+
+    <div class="fab-area">
+      <button class="fab-timer" id="fab-timer" onclick="App.toggleTimer()">
+        <span id="fab-icon">⏱</span>
+        <span id="fab-label">REST TIMER</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======== TIMER OVERLAY ======== -->
+  <div id="timer-overlay" class="timer-overlay hidden">
+    <div class="timer-modal">
+      <div class="timer-title">REST TIMER</div>
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="ring-fill" id="ring-fill"/>
+        </svg>
+        <div class="timer-display" id="timer-display">1:30</div>
+      </div>
+      <div class="timer-presets">
+        <button onclick="App.setTimer(45)">45s</button>
+        <button onclick="App.setTimer(60)">60s</button>
+        <button onclick="App.setTimer(90)" class="active">90s</button>
+        <button onclick="App.setTimer(120)">2m</button>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn-sec" onclick="App.resetTimer()">RESET</button>
+        <button class="timer-btn-main" id="timer-main-btn" onclick="App.toggleTimerPlay()">START</button>
+        <button class="timer-btn-sec" onclick="App.closeTimer()">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== EXERCISE MODAL (with weight input) ======== -->
+  <div id="exercise-modal" class="exercise-modal hidden">
+    <div class="ex-modal-backdrop" onclick="App.closeExModal()"></div>
+    <div class="ex-modal-card">
+      <button class="ex-close" onclick="App.closeExModal()">✕</button>
+      <div class="ex-modal-name" id="ex-modal-name">Exercise Name</div>
+      <div class="ex-modal-note" id="ex-modal-note">Note</div>
+      <div class="ex-modal-details" id="ex-modal-details"></div>
+
+      <!-- WEIGHT LOGGER -->
+      <div class="weight-section">
+        <div class="weight-label">⚖️ WEIGHT USED</div>
+        <div class="weight-input-row">
+          <button class="weight-adj" onclick="App.adjustWeight(-2.5)">−2.5</button>
+          <div class="weight-input-wrap">
+            <input
+              type="number"
+              id="weight-input"
+              class="weight-input"
+              placeholder="—"
+              min="0" max="500" step="2.5"
+              inputmode="decimal"
+            />
+            <span class="weight-unit">KG</span>
+          </div>
+          <button class="weight-adj" onclick="App.adjustWeight(2.5)">+2.5</button>
+        </div>
+        <div class="weight-presets">
+          <button onclick="App.setWeight(10)">10</button>
+          <button onclick="App.setWeight(20)">20</button>
+          <button onclick="App.setWeight(40)">40</button>
+          <button onclick="App.setWeight(60)">60</button>
+          <button onclick="App.setWeight(80)">80</button>
+          <button onclick="App.setWeight(100)">100</button>
+        </div>
+      </div>
+
+      <div class="ex-modal-actions">
+        <button class="btn-rest" onclick="App.startRestFromModal()">⏱ REST TIMER</button>
+        <button class="btn-done-ex" id="ex-done-btn" onclick="App.markExerciseDone()">✓ MARK DONE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== WHATSAPP REPORT MODAL ======== -->
+  <div id="report-modal" class="report-modal hidden">
+    <div class="report-backdrop" onclick="App.closeReport()"></div>
+    <div class="report-card">
+      <div class="report-header">
+        <div class="report-fire">🏆</div>
+        <div class="report-title">SESSION COMPLETE!</div>
+        <div class="report-dayname" id="report-dayname">PUSH DAY</div>
+      </div>
+
+      <div class="report-stats-row" id="report-stats-row">
+        <!-- 3 quick stats -->
+      </div>
+
+      <div class="report-preview" id="report-preview">
+        <!-- exercise list preview -->
+      </div>
+
+      <div class="report-actions">
+        <button class="btn-whatsapp" onclick="App.sendWhatsApp()">
+          <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          SEND TO WHATSAPP
+        </button>
+        <button class="btn-report-close" onclick="App.closeReport()">DONE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
